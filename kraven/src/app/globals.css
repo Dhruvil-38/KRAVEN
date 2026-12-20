@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+ * KRAVEN design tokens (from the brand logo): navy primary, orange used
+ * sparingly as an accent, warm-grey surfaces and graphite text.
+ */
+@theme {
+  --color-brand-50: #eef2f9;
+  --color-brand-100: #d6e0f0;
+  --color-brand-200: #adc0e0;
+  --color-brand-500: #2f4f8a;
+  --color-brand-600: #1f3c73;
+  --color-brand-700: #0f2a5c;
+  --color-brand-800: #0b2049;
+  --color-brand-900: #081833;
+
+  --color-accent-400: #fb9a3f;
+  --color-accent-500: #f7821b;
+  --color-accent-600: #d96a0b;
+
+  --color-surface: #ffffff;
+  --color-canvas: #f7f6f3;
+  --color-line: #e5e2dc;
+  --color-line-strong: #cfcac1;
+  --color-ink: #1f2328;
+  --color-ink-muted: #5b616b;
+  --color-ink-faint: #8a9099;
+
+  --color-ok-50: #ecf7f0;
+  --color-ok-700: #1d6b3d;
+  --color-warn-50: #fdf5e6;
+  --color-warn-700: #8a5a00;
+  --color-danger-50: #fdecec;
+  --color-danger-600: #c4302b;
+  --color-danger-700: #a3221e;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(8 24 51 / 0.45);
+}
+
+/* Motion is short and purposeful; disabled entirely for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes kv-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.kv-enter {
+  animation: kv-fade-in 160ms ease-out;
+}
